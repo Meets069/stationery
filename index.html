@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paper & Pixel | Elite Office & Luxury Stationery</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    <style>
+        /* --- High-End Design System & Reset --- */
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+        :root {
+            --dark-primary: #0f172a;   /* Deep Slate/Midnight */
+            --dark-secondary: #1e293b; /* Premium Card BG */
+            --gold-accent: #b45309;   /* Luxury Rich Amber/Gold */
+            --gold-hover: #d97706;    /* Bright Amber Accent */
+            --text-main: #1e293b;     /* Primary Typography */
+            --text-muted: #64748b;    /* Subtitles */
+            --bg-light: #f8fafc;      /* Clean Canvas Background */
+            --white: #ffffff;
+            --shadow-sm: 0 4px 6px -1px rgb(0 0 0 / 0.05);
+            --shadow-lg: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+            --radius: 12px;
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-main);
+            line-height: 1.5;
+        }
+
+        .container {
+            width: 92%;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        /* --- Header Section --- */
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 0;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--dark-primary);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo span {
+            color: var(--gold-accent);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 35px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #475569;
+            font-weight: 600;
+            font-size: 14px;
+            transition: var(--transition);
+        }
+
+        nav ul li a:hover {
+            color: var(--gold-accent);
+        }
+
+        .header-icons {
+            display: flex;
+            gap: 24px;
+            font-size: 18px;
+            color: var(--dark-primary);
+            align-items: center;
+        }
+
+        .cart-icon {
+            position: relative;
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -8px;
+            right: -10px;
+            background: var(--gold-accent);
+            color: white;
+            font-size: 10px;
+            font-weight: 700;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* --- Hero Banner --- */
+        .hero {
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(30, 41, 59, 0.85)), 
+                        url('https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80&w=1920') no-repeat center center/cover;
+            color: var(--white);
+            padding: 120px 0;
+            position: relative;
+            margin-bottom: 60px;
+        }
+
+        .hero-content {
+            max-width: 650px;
+        }
+
+        .hero h1 {
+            font-size: 46px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            letter-spacing: -0.5px;
+            line-height: 1.15;
+        }
+
+        .hero h1 span {
+            color: var(--gold-hover);
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: #94a3b8;
+            margin-bottom: 35px;
+            font-weight: 400;
+        }
+
+        .hero .btn {
+            background-color: var(--gold-accent);
+            color: var(--white);
+            padding: 14px 36px;
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 6px;
+            text-transform: uppercase;
+            font-size: 13px;
+            letter-spacing: 1px;
+            transition: var(--transition);
+            display: inline-block;
+        }
+
+        .hero .btn:hover {
+            background-color: var(--gold-hover);
+            transform: translateY(-2px);
+        }
+
+        /* --- Categories Framework --- */
+        .sections-wrapper {
+            padding-bottom: 100px;
+        }
+
+        .category-block {
+            margin-bottom: 80px;
+        }
+
+        .category-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 15px;
+        }
+
+        .category-header h3 {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--dark-primary);
+            position: relative;
+        }
+
+        .category-header h3::after {
+            content: '';
+            position: absolute;
+            bottom: -17px;
+            left: 0;
+            width: 80px;
+            height: 3px;
+            background-color: var(--gold-accent);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        /* --- Elite Product Cards --- */
+        .card {
+            background: var(--white);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            border: 1px solid #e2e8f0;
+            position: relative;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+            border-color: #cbd5e1;
+        }
+
+        .card-image {
+            height: 240px;
+            background-color: #f1f5f9;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .card:hover .card-image img {
+            transform: scale(1.06);
+        }
+
+        .premium-tag {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--dark-primary);
+            color: #f59e0b;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 5px 12px;
+            border-radius: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            z-index: 2;
+            border: 1px solid rgba(245, 158, 11, 0.3);
+        }
+
+        .card-info {
+            padding: 24px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card-title-wrap {
+            margin-bottom: 12px;
+        }
+
+        .card-info h4 {
+            font-size: 18px;
+            color: var(--dark-primary);
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .card-info p {
+            font-size: 13.5px;
+            color: var(--text-muted);
+            min-height: 40px;
+        }
+
+        /* Pricing Area */
+        .price-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 15px 0;
+        }
+
+        .price {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--dark-primary);
+        }
+
+        .price .old-price {
+            font-size: 14px;
+            color: #94a3b8;
+            text-decoration: line-through;
+            margin-left: 6px;
+            font-weight: 500;
+        }
+
+        .cart-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-decoration: none;
+            color: var(--dark-primary);
+            font-weight: 700;
+            font-size: 13px;
+            border: 1.5px solid var(--dark-primary);
+            padding: 11px 20px;
+            border-radius: 6px;
+            transition: var(--transition);
+            background: transparent;
+            cursor: pointer;
+            width: 100%;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .card:hover .cart-btn {
+            background-color: var(--dark-primary);
+            color: var(--white);
+        }
+
+        /* --- Footer Section --- */
+        footer {
+            background-color: var(--dark-primary);
+            color: #94a3b8;
+            padding: 80px 0 40px 0;
+            font-size: 14px;
+            border-top: 4px solid var(--gold-accent);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 50px;
+            margin-bottom: 60px;
+        }
+
+        .footer-col h4 {
+            color: var(--white);
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 14px;
+        }
+
+        .footer-col ul li a {
+            color: #94a3b8;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--white);
+            padding-left: 6px;
+        }
+
+        .footer-about p {
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-links a {
+            color: #64748b;
+            background: #1e293b;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            color: var(--white);
+            background: var(--gold-accent);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #1e293b;
+            padding-top: 40px;
+            text-align: center;
+            font-size: 13px;
+        }
+
+        /* --- Mobile Responsive Look --- */
+        @media (max-width: 992px) {
+            .hero h1 { font-size: 38px; }
+        }
+
+        @media (max-width: 768px) {
+            nav { display: none; }
+            .hero { padding: 80px 0; text-align: center; }
+            .hero-content { margin: 0 auto; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header>
+        <div class="container header-container">
+            <div class="logo"><i class="fas fa-feather-alt"></i> Paper<span>&</span>Pixel</div>
+            <nav>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#filing-paper">Filing & Archiving</a></li>
+                    <li><a href="#notebooks">Executive Pads</a></li>
+                    <li><a href="#it-infrastructure">IT & Hardware</a></li>
+                    <li><a href="#premium-writing">Luxury Pens</a></li>
+                </ul>
+            </nav>
+            <div class="header-icons">
+                <i class="fas fa-search"></i>
+                <div class="cart-icon">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-badge">0</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Banner Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Premium Workspace <span>Essentials</span></h1>
+                <p>Curated high-grade administrative filing tools, specialized logging registers, high-speed corporate hardware, and luxury writing instruments.</p>
+                <a href="#filing-paper" class="btn">Browse Indian Catalogue</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Categories Sections Grid -->
+    <main class="container sections-wrapper">
+
+        <!-- CATEGORY 1: Office Filing & Paper -->
+        <div class="category-block" id="filing-paper">
+            <div class="category-header">
+                <h3>Office Filing & Paper Supplies</h3>
+            </div>
+            <div class="grid">
+                
+                <!-- Box File -->
+                <div class="card">
+                    <div class="card-image">
+                        <img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=600&q=80" alt="Box File">
+                    </div>
+                    <div class="card-info">
+                        <div class="card-title-wrap">
+                            <h4>Premium Box File</h4>
+                            <p>Reinforced hardboard structure with heavy interior thumb-lever arch mechanism.</p>
+                        </div>
+                        <div class="price-container">
+                            <div class="price">₹249 <span class="old-price">₹350</span></div>
+                        </div>
+                        <button class="cart-btn"><i class="fas fa-plus"></i> Add to Cart</button>
+                    </div>
+                </div>
+
+                <!-- Copier Paper -->
+                <div class="card">
+                    <div class="card-image">
+                        <img src="https://images.unsplash.com/photo-1603484477859-abe6a73f9366?auto=format&fit=crop&w=600&q=80" alt="Copier Paper">
+                    </div>
+                    <div class="card-info">
+                        <div class="card-title-wrap">
+                            <h4>A4 Copier Paper (Ream)</h4>
+                            <p>High-speed, 75GSM super-white multi-purpose laser print sheets.</p>
+                        </div>
+                        <div class="price-container">
+                            <div class="price">₹310 <span class="old-price">₹340</span></div>
+                        </div>
+                        <button class="cart-btn"><i class="fas fa-plus"></i> Add to Cart</button>
+                    </div>
+                </div>
+
+                <!-- Plastic Folder -->
+                <div class="card">
+                    <div class="card-image">
+                        <img src="https://images.unsplash.com/photo-1595846519845-68e298c2edd8?auto=format&fit=crop&w=600&q=80" alt="Plastic Folder">
+                    </div>
+                    <div class="card-info">
+                        <div class="card-title-wrap">
+                            <h4>Plastic L-Folder (Set of 10)</h4>
+                            <p>Semi-transparent waterproof polycovers for prompt daily presentations.</p>
+                        </div>
+                        <div class="price-container">
+                            <div class="price">₹120</div>
+                        </div>
+                        <button class="cart-btn"><i class="fas fa-plus"></i> Add to Cart</button>
+                    </div>
+                </div>
+
+                <!-- Spring File -->
+                <div class="card">
+                    <div class="card-image">
+                        <img src="https://images.unsplash.com/photo-1512418490979-92798ccc13a0?auto=format&fit=crop&w=600&q=80" alt="Spring File">
+                    </div>
+                    <div class="card-info">
+                        <div class="card-title-wrap">
+                            <h4>Classic Spring File</h4>
+                            <p>Durable laminated card sheets fitted with tight coiled metal spring laces.</p>
+                        </div>
+                        <div class="price-container">
+                            <div class="price">₹65 <span class="old-price">₹80</span></div>
+                        </div>
+                        <button class="cart-btn"><i class="fas fa-plus"></i> Add to Cart</button>
+                    </div>
+                </div>
+
+                <!-- Gaddaar File -->
+                <div class="card">
+                    <div class="card-image">
+                        <img src="https://images.unsplash.com/photo-1600132806370-bf17e65e942f?auto=format&fit=crop&w=600&q=80" alt="Gaddaar File">
+                    </div>
+                    <div class="card-info">
+                        <div class="card-title-wrap">
+                            <h4>Traditional Gaddaar File</h4>
+                            <p>Heavy clothbound regional archival ledger folder with thick tie-strings.</p>
+                        </div>
+                        <div class="price-container">
+                            <div class="price">₹145 <span class="old-price">₹190</span></div>
+                        </div>
+                        <button class="cart-btn"><i class="fas fa-plus"></i> Add to Cart</button>
+                    </div>
+                </div>
+
+                <!-- Ajs File -->
+                <div class="card">
+                    <div class="card-image">
+                        <img src="https://images.unsplash.com/photo-1622737133809-d95047b9e673?auto=format&fit=crop&w=600&q=80" alt="Ajs File">
+                    </div>
+                    <div class="card-info">
+                        <div class="card-title-wrap">
+                            <h4>Ajs Premium Cobra File</h4>
+                            <p>Advanced twin-clip spring mechanism folder constructed with matte polymer sheets.</p>
+                        </div>
+                        <div class="price-container">
+                            <div class="price">₹185</div>
+                        </div>
+                        <button class="cart-btn"><i class="fas fa-plus"></i> Add to Cart</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- CATEGORY 2: Notebooks & Writing Pads -->
+        <div class="category-block" id="notebooks">
+            <div class="category-header">
+                <h3>Professional Registers & Pads</h3>
+            </div>
+            <div class="grid">
+                
+                <!-- Register -->
+                <div class="card">
+                    <div class="card-image">
+                        <img src="https://images.unsplash.com/photo-1531346878377-3e6181f5ea4e?auto=format&fit=crop&w=600&q=80" alt="Register">
+                    </div>
+                    <div class="card-info">
+                        <div class="card-title-wrap">
+                            <h4>Accounts Log Register</h4>
+                            <p>Hardbound longcloth binding ledger featuring azure-ruled thick sheet pages.</p>
+                        </div>
+                        <div class="price-container">
+                            <div class="price">₹220 <span class="old-price">₹280</span></div>
+                        </div>
+                        <button class="cart-btn"><i class="fas fa-plus"></i> Add to Cart</button>
+                    </div>
+                </div>
+
+                <!-- Conference Pad -->
+                <div class="card">
+                    <div class="card-image">
+                        <img src="https://images.unsplash.com/photo-1516414447565-b14be0adf13e?auto=format&fit=crop&w=600&q=80" alt="Conference Pad">
+                    </div>
+                    <div class="card-info">
+                        <div class="card-title-wrap">
+                            <h4>Executive Conference Pad</h4>
+                            <p>Premium faux-leather top binding strip with micro-perforated ivory sheets.</p>
+                        </div>
+                        <div class="price-container">
+                            <div class="price">₹160</div>
+                        </div>
+                        <button class="cart-btn"><i class="fas fa-plus"></i> Add to Cart</button>
+                    </div>
+                </div>
+
+                <!-- Rough Pad -->
+                <div class="card">
+                    <div class="card-image">
+                        <img src="https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=600&q=80" alt="Rough Pad">
+                    </div>
+                    <div class="card-info">
+                        <div class="card-title-wrap">
+                            <h4>Corporate Rough Pad</h4>
+                            <p>Compact wire-bound scratchpad intended for prompt desk calculations.</p>
+                        </div>
+                        <div class="price-container">
+                            <div class="price">₹45 <span class="old-price">₹60</span></div>
+                        </div>
+                        <button class="cart-btn"><i class="fas fa-plus"></i> Add to Cart</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- CATEGORY 3: IT Hardware & Systems -->
+        <div class="category-block" id="it-infrastructure">
+            <div class="category-header">
+                <h3>Computer Systems & IT Equipment</h3>
+            </div>
+            <div class="grid">
+                
+                <!-- New Computer System -->
+                <div class="card">
+                    <div class="card-image">
+                        <img src="https://images.unsplash.com/photo-1547082299-de196ea013d6?auto=format&fit=crop&w=600&q=80" alt="Computer Workstation">
+                    </div>
+                    <div class="card-info">
+                        <div class="card-title-wrap">
+                            <h4>Enterprise Workstation Monitor Core</h4>
+                            <p>Modern Intel Core i5 Desktop Setup, 16GB RAM, 512GB SSD for rapid multi-tasking.</p>
+                        </div>
+                        <div class="price-container">
+                            <div class="price">₹48,500 <span class="old-price">₹54,000</span></div>
+                        </div>
+                        <button class="cart-btn"><i class="fas fa-plus"></i> Add to Cart</button>
+                    </div>
+                </div>
+
+                <!-- Printer -->
+                <div class="card">
+                    <div class="card-image">
+                        <img src="https://images.unsplash.com/photo-1612815154858-60aa4c59acea?auto=format&fit=crop&w=600&q=80" alt="Printer">
+                    </div>
+                    <div class="card-info">
+                        <div class="card-title-wrap">
+                            <h4>All-In-One Laser Tank Printer</h4>
+                            <p>High-efficiency network monochrome printer with dynamic duplex document scanning.</p>
+                        </div>
+                        <div class="price-container">
+                            <div class="price">₹18,900 <span class="old-price">₹21,500</span></div>
+                        </div>
+                        <button class="cart-btn"><i class="fas fa-plus"></i> Add to Cart</button>
+                    </div>
+                </div>
+
+                <!-- Mouse -->
+                <div class="card">
+                    <div class="card-image">
+                        <img src="https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?auto=format&fit=crop&w=600&q=80" alt="Mouse">
+                    </div>
+                    <div class="card-info">
+                        <div class="card-title-wrap">
+                            <h4>Wireless Silent Precision Mouse</h4>
+                            <p>Ergonomic contoured profile offering silent clicking and multi-device connection switching.</p>
+                        </div>
+                        <div class="price-container">
+                            <div class="price">₹1,249 <span class="old-price">₹1,999</span></div>
+                        </div>
+                        <button class="cart-btn"><i class="fas fa-plus"></i> Add to Cart</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- CATEGORY 4: Premium Luxury Writing Instruments -->
+        <div class="category-block" id="premium-writing">
+            <div class="category-header">
+                <h3>Luxury Heritage Writing Instruments</h3>
+            </div>
+            <div class="grid">
+                
+                <!-- Mont Blanc -->
+                <div class="card">
+                    <div class="card-image">
+                        <span class="premium-tag">Elite Collector</span>
+                        <img src="https://images.unsplash.com/photo-1583485088034-697b5bc54ccd?auto=format&fit=crop&w=600&q=80" alt="Montblanc">
+                    </div>
+                    <div class="card-info">
+                        <div class="card-title-wrap">
+                            <h4>Montblanc Meisterstück Rollerball</h4>
+                            <p>Deep black precious resin finish detailed with stunning platinum-coated embellishments.</p>
+                        </div>
+                        <div class="price-container">
+                            <div class="price">₹42,000</div>
+                        </div>
+                        <button class="cart-btn"><i class="fas fa-plus"></i> Add to Cart</button>
+                    </div>
+                </div>
+
+                <!-- Cross -->
+                <div class="card">
+                    <div class="card-image">
+                        <span class="premium-tag">Classic Luxury</span>
+                        <img src="https://images.unsplash.com/photo-1585336261022-680e295ce3fe?auto=format&fit=crop&w=600&q=80" alt="Cross Pen">
+                    </div>
+                    <div class="card-info">
+                        <div class="card-title-wrap">
+                            <h4>Cross Classic Century Pen</h4>
+                            <p>Sleek 14-Karat gold-rolled chassis icon, incorporating a precise twist-action setting.</p>
+                        </div>
+                        <div class="price-container">
+                            <div class="price">₹8,400 <span class="old-price">₹9,500</span></div>
+                        </div>
+                        <button class="cart-btn"><i class="fas fa-plus"></i> Add to Cart</button>
+                    </div>
+                </div>
+
+                <!-- Parker -->
+                <div class="card">
+                    <div class="card-image">
+                        <span class="premium-tag">Signature Edition</span>
+                        <img src="https://images.unsplash.com/photo-1569003339405-ea396a5a8a90?auto=format&fit=crop&w=600&q=80" alt="Parker Pen">
+                    </div>
+                    <div class="card-info">
+                        <div class="card-title-wrap">
+                            <h4>Parker Sonnet Premium Fountain</h4>
+                            <p>Polished chiselled silver barrel complete with an 18-Karat solid gold custom nib.</p>
+                        </div>
+                        <div class="price-container">
+                            <div class="price">₹14,200</div>
+                        </div>
+                        <button class="cart-btn"><i class="fas fa-plus"></i> Add to Cart</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer Framework -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col footer-about">
+                    <h4>Paper & Pixel</h4>
+                    <p>India's premium marketplace bridging high-end corporate office archiving commodities with specialized industrial technology solutions.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Corporate Catalogue</h4>
+                    <ul>
+                        <li><a href="#filing-paper">Filing Frameworks</a></li>
+                        <li><a href="#notebooks">Executive Log Registers</a></li>
+                        <li><a href="#it-infrastructure">Hardware & Computing</a></li>
+                        <li><a href="#premium-writing">Luxury Collector Pens</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>B2B Logistics Support</h4>
+                    <ul>
+                        <li><a href="#">Corporate Bulk Orders</a></li>
+                        <li><a href="#">GST Invoicing Help</a></li>
+                        <li><a href="#">Custom Brand Printing</a></li>
+                        <li><a href="#">Contact Support Desk</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Paper & Pixel Co. All rights reserved. Premium Office Ecosystem Architecture.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
